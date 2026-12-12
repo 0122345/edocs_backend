@@ -25,17 +25,17 @@ public class SignatureRequestService {
         this.archiveEntryRepository = archiveEntryRepository;
     }
 
-    public String  save(SignatureRequest signatureRequest) {
+    public String save(SignatureRequest signatureRequest) {
         if (signatureRequest.getRequestDate().isBefore(LocalDate.now())) {
-            return "Signature request date can not be in the past";
+            return "Signature request date cannot be in the past";
         }
         boolean alreadyExists = signatureRequestRepository.existsByLegalOfficer_IdAndRequestDateAndStatusNot(signatureRequest.getLegalOfficer().getId(), signatureRequest.getRequestDate(), RequestStatus.DECLINED);
         if (alreadyExists) {
-            return "LegalOfficer already has a signature request on that date";
+            return "Legal officer already has a signature request on that date";
         }
         signatureRequest.setStatus(RequestStatus.DRAFT);
         signatureRequestRepository.save(signatureRequest);
-        return "Signature quest saved successfully";
+        return "Signature request saved successfully";
     }
 
     public List<SignatureRequest> findAll() {
@@ -74,7 +74,7 @@ public class SignatureRequestService {
         SignatureRequest signatureRequest = signatureRequestRepository.findById(id).get();
 
         if(archiveEntryRepository.existsBySignatureRequest(signatureRequest)) {
-            return "That signature request has entries, delete them first";
+            return "That signature request has archive entries, delete them first";
         }
         
         signatureRequestRepository.deleteById(id);
@@ -90,7 +90,7 @@ public class SignatureRequestService {
 
     public String updateStatus(UUID id, RequestStatus newStatus) {
         if(!signatureRequestRepository.existsById(id)){
-            return "The signature request with that is does not exist";
+            return "The signature request with that id does not exist";
         }
 
         SignatureRequest found = signatureRequestRepository.findById(id).get();
@@ -98,18 +98,18 @@ public class SignatureRequestService {
 
         if(currentStatus == RequestStatus.DRAFT) {
             if (newStatus != RequestStatus.SENT && newStatus != RequestStatus.DECLINED) {
-                return "Cannot change status from" + currentStatus + "to" + newStatus;
+                return "Cannot change status from " + currentStatus + " to " + newStatus;
             }
         } else if(currentStatus == RequestStatus.SENT) {
             if (newStatus !=  RequestStatus.SIGNED && newStatus != RequestStatus.DECLINED) {
-                return "Cannot change status from" + currentStatus + "to" + newStatus;
+                return "Cannot change status from " + currentStatus + " to " + newStatus;
             }
         } else {
-            return "Cannot change status from" + currentStatus + "to" + newStatus;
+            return "Cannot change status from " + currentStatus + " to " + newStatus;
         }
         found.setStatus(newStatus);
         signatureRequestRepository.save(found);
-        return "Signature request status updated sucessfully";
+        return "Signature request status updated successfully";
     }
 
     public List<Object[]> countRequestsByStatus() {

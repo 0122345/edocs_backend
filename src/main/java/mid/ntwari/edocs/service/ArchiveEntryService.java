@@ -24,7 +24,7 @@ public class ArchiveEntryService {
 
     public String save(UUID signatureRequestId, ArchiveEntry archiveEntry) {
         if(!signatureRequestRepository.existsById(signatureRequestId)) {
-            return "The Signature request with that id does not exists";
+            return "The signature request with that id does not exist";
         }
 
         SignatureRequest signatureRequest = signatureRequestRepository.findById(signatureRequestId).get();
@@ -32,7 +32,7 @@ public class ArchiveEntryService {
         if(signatureRequest.getStatus() != RequestStatus.SIGNED) {
             return "Archive entries are only for SIGNED signature requests";
         }
-        archiveEntry.setArchiveDate(LocalDate.now());
+        archiveEntry.setArchivedDate(LocalDate.now());
         archiveEntry.setSignatureRequest(signatureRequest);
         archiveEntryRepository.save(archiveEntry);
 
@@ -48,6 +48,6 @@ public class ArchiveEntryService {
             return "The archive entry with that id does not exist";
         }
         archiveEntryRepository.deleteById(id);
-        return "Archive entry deleted sucessfully";
+        return "Archive entry deleted successfully";
     }
 }

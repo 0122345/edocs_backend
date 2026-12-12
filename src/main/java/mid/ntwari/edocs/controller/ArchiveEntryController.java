@@ -30,14 +30,13 @@ public class ArchiveEntryController {
     public ResponseEntity<String> save(@RequestParam UUID signatureRequestId, @RequestBody ArchiveEntry archiveEntry) {
         String result = archiveEntryService.save(signatureRequestId, archiveEntry);
 
-        if(result.equals("The Signature request with that id does not exists")){
+        if(result.equals("The signature request with that id does not exist")){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(result);
         } else if (result.equals("Archive entries are only for SIGNED signature requests")) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(result);
         } else {
             return ResponseEntity.status(HttpStatus.CREATED).body(result);
         }
-
     }
 
     @GetMapping("/signer/{nationalId}")

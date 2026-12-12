@@ -93,8 +93,8 @@ public class SignerController {
 
     @GetMapping("/of-legal-officer/{legalOfficerId}")
     public ResponseEntity<?> findByLegalOfficerId(@PathVariable UUID legalOfficerId) {
-        if(legalOfficerService.findById(legalOfficerId) == null)  {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The legal officer with dis id doesn't exists");
+        if(legalOfficerService.findById(legalOfficerId) == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The legal officer with that id does not exist");
         }
         return ResponseEntity.ok(signerService.findByLegalOfficerId(legalOfficerId));
     }

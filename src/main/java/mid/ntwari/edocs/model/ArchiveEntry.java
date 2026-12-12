@@ -20,7 +20,7 @@ public class ArchiveEntry {
     private String archiveTag;
     private String remarks;
     private int retentionYears;
-    private LocalDate  archiveDate;
+    private LocalDate archivedDate;
 
     @ManyToOne
     @JoinColumn(name = "signature_request_id")
@@ -60,12 +60,12 @@ public class ArchiveEntry {
         this.retentionYears = retentionYears;
     }
 
-    public LocalDate getArchiveDate() {
-        return archiveDate;
+    public LocalDate getArchivedDate() {
+        return archivedDate;
     }
 
-    public void setArchiveDate(LocalDate archiveDate) {
-        this.archiveDate = archiveDate;
+    public void setArchivedDate(LocalDate archivedDate) {
+        this.archivedDate = archivedDate;
     }
 
     public SignatureRequest getSignatureRequest() {

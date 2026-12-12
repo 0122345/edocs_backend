@@ -31,7 +31,7 @@ public class LegalOfficerController {
     @PostMapping("/save")
     public ResponseEntity<String> save(@RequestBody LegalOfficer legalOfficer) {
         legalOfficerService.save(legalOfficer);
-        return ResponseEntity.status(HttpStatus.CREATED).body("Legal Officer saved successfully");
+        return ResponseEntity.status(HttpStatus.CREATED).body("Legal officer saved successfully");
     }
 
     @GetMapping("/all")
@@ -55,18 +55,17 @@ public class LegalOfficerController {
         if (updatedLegalOfficer != null) {
             return ResponseEntity.ok(updatedLegalOfficer);
         } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The legal Officer with taht id does not exit");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The legal officer with that id does not exist");
         }
     }
 
     @DeleteMapping("/delete/{id}")
-
     public ResponseEntity<String> delete(@PathVariable UUID id) {
         boolean deleted = legalOfficerService.delete(id);
         if (deleted) {
             return ResponseEntity.ok("Legal officer deleted successfully");
         } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The legal Officer with that id does not exist");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The legal officer with that id does not exist");
         }
     }
 

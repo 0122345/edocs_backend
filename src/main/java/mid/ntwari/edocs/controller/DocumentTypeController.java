@@ -28,7 +28,7 @@ public class DocumentTypeController {
     @PostMapping("/save")
     public ResponseEntity<String> save(@RequestBody DocumentType documentType) {
         documentTypeService.save(documentType);
-        return ResponseEntity.status(HttpStatus.CREATED).body("Document type saved sucessfully");
+        return ResponseEntity.status(HttpStatus.CREATED).body("Document type saved successfully");
     }
 
     @GetMapping("/all")
@@ -42,7 +42,7 @@ public class DocumentTypeController {
         if(documentType != null) {
             return ResponseEntity.ok(documentType);
         } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The document type with this id does not exist");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The document type with that id does not exist");
         }
     }
 
@@ -52,7 +52,7 @@ public class DocumentTypeController {
         if(updateDocumentType != null){
             return ResponseEntity.ok(updateDocumentType);
         } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The document type with that is does not exist");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The document type with that id does not exist");
         }
     }
 
@@ -62,7 +62,7 @@ public class DocumentTypeController {
         if(deleted) {
             return ResponseEntity.ok("Document type deleted successfully");
         } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The document type with that is does not exist");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The document type with that id does not exist");
         }
     }
 

@@ -32,13 +32,18 @@ public class BranchController {
         return ResponseEntity.status(HttpStatus.CREATED).body("Branch saved successfully");
     }
 
+    @GetMapping("/all")
+    public ResponseEntity<List<Branch>> findAll() {
+        return ResponseEntity.ok(branchService.findAll());
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<?> findById(@PathVariable UUID id) {
         Branch branch = branchService.findById(id);
         if (branch != null) {
             return ResponseEntity.ok(branch);
         } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The branch with that is does not exist");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The branch with that id does not exist");
         }
     }
 
@@ -49,7 +54,7 @@ public class BranchController {
         if (updatedBranch != null) {
             return ResponseEntity.ok(updatedBranch);
         } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The branch with this id does not exist");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The branch with that id does not exist");
         }
     }
 
@@ -57,7 +62,7 @@ public class BranchController {
     public ResponseEntity<String> delete(@PathVariable UUID id) {
         boolean deleted = branchService.delete(id);
         if (deleted) {
-            return ResponseEntity.ok("Branch deleted Successfully");
+            return ResponseEntity.ok("Branch deleted successfully");
         } else {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The branch with that id does not exist");
         }

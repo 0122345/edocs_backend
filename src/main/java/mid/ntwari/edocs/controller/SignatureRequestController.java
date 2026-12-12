@@ -40,10 +40,10 @@ public class SignatureRequestController {
         
         if(result.equals("Signature request date cannot be in the past")) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(result);
-        } else if(result.equals("LegalOfficer already has a signature request on that date")){
+        } else if(result.equals("Legal officer already has a signature request on that date")){
             return ResponseEntity.status(HttpStatus.CONFLICT).body(result);
-        } else{
-        return ResponseEntity.status(HttpStatus.CREATED).body("Signature request saved successfully"); 
+        } else {
+            return ResponseEntity.status(HttpStatus.CREATED).body(result);
         }
     }
 
@@ -85,8 +85,8 @@ public class SignatureRequestController {
         } else if(result.equals("That signature request has archive entries, delete them first")){ 
             return ResponseEntity.status(HttpStatus.CONFLICT).body(result);
         } else {
-        return ResponseEntity.ok("Signature request deleted successfully");
-         }
+            return ResponseEntity.ok(result);
+        }
     }
 
     @GetMapping("/by-status")
@@ -122,23 +122,23 @@ public class SignatureRequestController {
     @PatchMapping("/cancel-day")
     public ResponseEntity<String> cancelDay(@RequestParam UUID legalOfficerId, @RequestParam String date) {
         int count  = signatureRequestService.cancelDay(legalOfficerId, LocalDate.parse(date));
-        return ResponseEntity.ok(count + "signature requests cancelled");
+        return ResponseEntity.ok(count + " signature requests cancelled");
     }
 
     @GetMapping("/page")
     public ResponseEntity<Page<SignatureRequest>> findAll(@RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "5") int size, @RequestParam(defaultValue = "requestDate,desc") String sort) {
-                String[] sortDetails = sort.split(",");
-                String sortField = sortDetails[0];
-                Sort.Direction direction = Sort.Direction.ASC;
+        String[] sortDetails = sort.split(",");
+        String sortField = sortDetails[0];
+        Sort.Direction direction = Sort.Direction.ASC;
 
-                if(sortDetails.length > 1) {
-                    if(sortDetails[1].equalsIgnoreCase("desc")) {
-                        direction = Sort.Direction.DESC;
-                    }
-                }
-
-                Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortField));
-                return ResponseEntity.ok(signatureRequestService.findAll(pageable));
+        if(sortDetails.length > 1) {
+            if(sortDetails[1].equalsIgnoreCase("desc")) {
+                direction = Sort.Direction.DESC;
             }
+        }
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortField));
+        return ResponseEntity.ok(signatureRequestService.findAll(pageable));
+    }
 }

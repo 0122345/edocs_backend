@@ -68,7 +68,7 @@ public class LegalOfficerService {
 
     public String addDocumentType(UUID legalOfficerId, UUID documentTypeId) {
         if (!legalOfficerRepository.existsById(legalOfficerId)) {
-            return "The legal officer with that is does not exist";
+            return "The legal officer with that id does not exist";
         }
         if (!documentTypeRepository.existsById(documentTypeId)) {
             return "That document type does not exist";
@@ -100,21 +100,20 @@ public class LegalOfficerService {
         }
         LegalOfficer legalOfficer = legalOfficerRepository.findById(legalOfficerId).get();
 
-    Branch branch = branchRepository.findByBranchNumber(branchNumber);
+        Branch branch = branchRepository.findByBranchNumber(branchNumber);
 
-    if (branch == null) {
-        return "The branch with that branchNumber does not exist";
-    }
-
-    if (legalOfficerRepository.existsByBranch(branch)) {
-        if (legalOfficer.getBranch() == null || !legalOfficer.getBranch().getId().equals(branch.getId())) {
-            return "That branch is taken by another legal officer";
+        if (branch == null) {
+            return "The branch with that branchNumber does not exist";
         }
-    }
 
-    legalOfficer.setBranch(branch);
-    legalOfficerRepository.save(legalOfficer);
-    return "Branch changed successfully";
+        if (legalOfficerRepository.existsByBranch(branch)) {
+            if (legalOfficer.getBranch() == null || !legalOfficer.getBranch().getId().equals(branch.getId())) {
+                return "That branch is taken by another legal officer";
+            }
+        }
 
+        legalOfficer.setBranch(branch);
+        legalOfficerRepository.save(legalOfficer);
+        return "Branch changed successfully";
     }
 }
